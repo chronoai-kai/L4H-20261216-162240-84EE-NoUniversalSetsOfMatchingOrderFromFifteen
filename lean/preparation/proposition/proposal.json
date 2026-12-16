@@ -1,0 +1,83 @@
+{
+  "clauses": [
+    {
+      "excerpt": "n \\ge 15",
+      "id": "threshold",
+      "lean_fragment": "15 ≤ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does not\nexist",
+      "id": "failure",
+      "lean_fragment": "n < P.card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-f347cae5ae60f47659a1c7a47d763be1eaf579dd",
+  "reading": {
+    "en": {
+      "contribution": "This gives an explicit threshold valid for every larger order.",
+      "credit": "Cardinal, Hoffmann and Kusters count the labeled planar graphs that can share a point set.",
+      "motivation": "Already at order fifteen the number of required drawings exceeds the counting bound on a set of the same size.",
+      "statement": "For each $n\\ge15$, every universal set for order $n$ has more than $n$ points.",
+      "title": "More points than vertices from order fifteen"
+    },
+    "zh": {
+      "contribution": "这给出了对所有更大规模都有效的明确阈值。",
+      "credit": "Cardinal、Hoffmann 和 Kusters 对可以共用一个点集的带标号平面图计数。",
+      "motivation": "十五阶时，所需画法的数量就超过了十五个固定点所能支持的计数上界。",
+      "statement": "对每个 $n\\ge15$，任何对 $n$ 阶通用的点集都含有多于 $n$ 个点。",
+      "title": "从十五阶起通用点数严格大于顶点数"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-162240-84EE-NoUniversalSetsOfMatchingOrderFromFifteen",
+  "review_scope": {
+    "boundary_cases": "Fifteen is included. The assertion makes no inference about orders twelve through fourteen.",
+    "correspondence": {
+      "conclusion": "For each $n\\ge15$, every universal set for order $n$ has more than $n$ points.",
+      "correspondence": "An edgeless graph requires at least n sites, so excluding exactly n sites is equivalent to the strict inequality.",
+      "definitions": "Use labels in Fin n. Adjacent pairs are unordered. Closed segments for distinct edges may meet only at images of common labels. The additional vertex test also covers isolated vertices. By Fáry’s theorem planarity of simple graphs is equivalent to admitting such a drawing with unrestricted coordinates. ",
+      "hypotheses": "A universal set for order $n$ is a finite set in the real plane on which every simple planar graph on $n$ vertices admits an injective straight-line drawing. Edges meet only at common endpoints. No other vertex lies on an edge. The subset and labeling may depend on the graph.",
+      "reviewer": "site-review-U3M1tF0oWUYQdISzhP72M1tjyGsx4ai56XoPKnWegN0",
+      "scope": "The counting contradiction at fifteen persists because the exponential factor doubles at each step while the cubic factor increases by a ratio below two. No monotonicity of universal sets is assumed.",
+      "source_statement": "For each $n\\ge15$, every universal set for order $n$ has more than $n$ points."
+    },
+    "dependencies": "Finite graphs, finite sets, cardinalities and closed segments in the real plane. ",
+    "domains": "Natural orders, finite simple graphs with labeled vertices and finite sets in the real Euclidean plane. ",
+    "nonvacuity": "An edgeless graph is planar at every order. A triangle needs three noncollinear points. For a fixed order, take one drawing per labeled planar graph. The finite union of their vertex sets is universal.",
+    "preparer": "site-publication-f347cae5ae60f47659a1c7a47d763be1eaf579dd",
+    "reviewer": "site-review-U3M1tF0oWUYQdISzhP72M1tjyGsx4ai56XoPKnWegN0",
+    "source_sha256": "da3fb3207c54be50a0ae20ad6786ab5dded49a4ef4aa19f67f58122a9c25b293",
+    "target_digest": "19a9c9b68a88211887fb16d4f55d1200bb2bb5541673cbb21f0424815407f840"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jean Cardinal",
+      "Michael Hoffmann",
+      "Vincent Kusters"
+    ],
+    "locator": "Problem 45, Partial results, orders from fifteen",
+    "path": "README.md",
+    "prior_credit": "Cardinal, Hoffmann and Kusters count the labeled planar graphs that can share a point set.",
+    "revision": "f347cae5ae60f47659a1c7a47d763be1eaf579dd",
+    "sha256": "da3fb3207c54be50a0ae20ad6786ab5dded49a4ef4aa19f67f58122a9c25b293"
+  },
+  "source_digest": "da3fb3207c54be50a0ae20ad6786ab5dded49a4ef4aa19f67f58122a9c25b293",
+  "sources": {
+    "README.md": {
+      "sha256": "da3fb3207c54be50a0ae20ad6786ab5dded49a4ef4aa19f67f58122a9c25b293"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.InnerProductSpace.PiL2\nimport Mathlib.Analysis.Convex.Segment\nimport Mathlib.Combinatorics.SimpleGraph.Basic\n\nabbrev Pt45 := EuclideanSpace ℝ (Fin 2)\n\ndef Drawing45 {n : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Pt45) : Prop :=\n  Function.Injective p ∧\n    ∀ u v x y, G.Adj u v → G.Adj x y → s(u,v) ≠ s(x,y) →\n      segment ℝ (p u) (p v) ∩ segment ℝ (p x) (p y) ⊆\n        p '' (({u,v} : Set (Fin n)) ∩ {x,y})\n\ndef Strict45 {n : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Pt45) : Prop :=\n  Drawing45 G p ∧ ∀ u v, G.Adj u v → ∀ w, p w ∈ segment ℝ (p u) (p v) → w = u ∨ w = v\n\ndef planar45 {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ∃ p, Strict45 G p\n\ndef universal45 (n : ℕ) (P : Finset Pt45) : Prop :=\n  ∀ G : SimpleGraph (Fin n), planar45 G →\n    ∃ p, Strict45 G p ∧ ∀ i, p i ∈ P\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 15 ≤ n → ∀ P : Finset Pt45, universal45 n P → n < P.card",
+    "state": "preparing",
+    "target_digest": "19a9c9b68a88211887fb16d4f55d1200bb2bb5541673cbb21f0424815407f840"
+  },
+  "target_id": "proposition"
+}
