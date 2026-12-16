@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "19a9c9b68a88211887fb16d4f55d1200bb2bb5541673cbb21f0424815407f840",
-      "source": {
-        "revision": "f347cae5ae60f47659a1c7a47d763be1eaf579dd",
-        "path": "README.md",
-        "sha256": "da3fb3207c54be50a0ae20ad6786ab5dded49a4ef4aa19f67f58122a9c25b293",
-        "authors": [
-          "Jean Cardinal",
-          "Michael Hoffmann",
-          "Vincent Kusters"
-        ],
-        "locator": "Problem 45, Partial results, orders from fifteen",
-        "prior_credit": "Cardinal, Hoffmann and Kusters count the labeled planar graphs that can share a point set."
-      },
       "reading": {
         "en": {
           "statement": "For each $n\\ge15$, every universal set for order $n$ has more than $n$ points.",
@@ -37,7 +23,45 @@
           "title": "从十五阶起通用点数严格大于顶点数",
           "value": "这给出了对所有更大规模都有效的明确阈值。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Fifteen is included. The assertion makes no inference about orders twelve through fourteen.",
+        "correspondence": {
+          "conclusion": "For each $n\\ge15$, every universal set for order $n$ has more than $n$ points.",
+          "correspondence": "An edgeless graph requires at least n sites, so excluding exactly n sites is equivalent to the strict inequality.",
+          "definitions": "Use labels in Fin n. Adjacent pairs are unordered. Closed segments for distinct edges may meet only at images of common labels. The additional vertex test also covers isolated vertices. By Fáry’s theorem planarity of simple graphs is equivalent to admitting such a drawing with unrestricted coordinates. ",
+          "hypotheses": "A universal set for order $n$ is a finite set in the real plane on which every simple planar graph on $n$ vertices admits an injective straight-line drawing. Edges meet only at common endpoints. No other vertex lies on an edge. The subset and labeling may depend on the graph.",
+          "reviewer": "site-review-U3M1tF0oWUYQdISzhP72M1tjyGsx4ai56XoPKnWegN0",
+          "scope": "The counting contradiction at fifteen persists because the exponential factor doubles at each step while the cubic factor increases by a ratio below two. No monotonicity of universal sets is assumed.",
+          "source_statement": "For each $n\\ge15$, every universal set for order $n$ has more than $n$ points."
+        },
+        "dependencies": "Finite graphs, finite sets, cardinalities and closed segments in the real plane. ",
+        "domains": "Natural orders, finite simple graphs with labeled vertices and finite sets in the real Euclidean plane. ",
+        "evidence": {
+          "audit_sha256": "7eba630643f063a489ff23bd40af01ec981f3bd0d82b81359b71b66da6a91ac9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9401283dfe4a82e0fed3fb3353e5ad9e7ea6e18d6045c436fef65ca8170e87de"
+        },
+        "nonvacuity": "An edgeless graph is planar at every order. A triangle needs three noncollinear points. For a fixed order, take one drawing per labeled planar graph. The finite union of their vertex sets is universal.",
+        "preparer": "site-publication-f347cae5ae60f47659a1c7a47d763be1eaf579dd",
+        "reviewer": "site-review-U3M1tF0oWUYQdISzhP72M1tjyGsx4ai56XoPKnWegN0",
+        "source_sha256": "da3fb3207c54be50a0ae20ad6786ab5dded49a4ef4aa19f67f58122a9c25b293",
+        "target_digest": "19a9c9b68a88211887fb16d4f55d1200bb2bb5541673cbb21f0424815407f840"
+      },
+      "source": {
+        "authors": [
+          "Jean Cardinal",
+          "Michael Hoffmann",
+          "Vincent Kusters"
+        ],
+        "locator": "Problem 45, Partial results, orders from fifteen",
+        "path": "README.md",
+        "prior_credit": "Cardinal, Hoffmann and Kusters count the labeled planar graphs that can share a point set.",
+        "revision": "f347cae5ae60f47659a1c7a47d763be1eaf579dd",
+        "sha256": "da3fb3207c54be50a0ae20ad6786ab5dded49a4ef4aa19f67f58122a9c25b293"
+      },
+      "state": "ready",
+      "target_digest": "19a9c9b68a88211887fb16d4f55d1200bb2bb5541673cbb21f0424815407f840"
     }
   }
 }
