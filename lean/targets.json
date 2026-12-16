@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-162240-84EE-NoUniversalSetsOfMatchingOrderFromFifteen",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "19a9c9b68a88211887fb16d4f55d1200bb2bb5541673cbb21f0424815407f840",
+      "source": {
+        "revision": "f347cae5ae60f47659a1c7a47d763be1eaf579dd",
+        "path": "README.md",
+        "sha256": "da3fb3207c54be50a0ae20ad6786ab5dded49a4ef4aa19f67f58122a9c25b293",
+        "authors": [
+          "Jean Cardinal",
+          "Michael Hoffmann",
+          "Vincent Kusters"
+        ],
+        "locator": "Problem 45, Partial results, orders from fifteen",
+        "prior_credit": "Cardinal, Hoffmann and Kusters count the labeled planar graphs that can share a point set."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each $n\\ge15$, every universal set for order $n$ has more than $n$ points.",
+          "title": "More points than vertices from order fifteen",
+          "value": "This gives an explicit threshold valid for every larger order."
+        },
+        "zh": {
+          "statement": "对每个 $n\\ge15$，任何对 $n$ 阶通用的点集都含有多于 $n$ 个点。",
+          "title": "从十五阶起通用点数严格大于顶点数",
+          "value": "这给出了对所有更大规模都有效的明确阈值。"
+        }
+      }
+    }
+  }
 }
