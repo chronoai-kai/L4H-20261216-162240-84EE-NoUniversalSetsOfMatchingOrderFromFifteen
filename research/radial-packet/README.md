@@ -14,6 +14,21 @@ For the points $(1,-2),(4,-4),(2,2),(5,15)$, the slopes are $-2,-1,1,3$. The sig
 
 Run `lean --trust=0 -DwarningAsError=true research/radial-packet/RadialPacket.lean` with the topic's Lean 4.35.0 and Mathlib revision. The checked declaration uses only `propext`, `Classical.choice` and `Quot.sound`.
 
-This lemma handles the packet constraint. The use of these packets in the seven-site bound and the graph counting argument remain to be integrated. The counting strategy comes from Jean Cardinal, Michael Hoffmann and Vincent Kusters. The topic discussion describes the seven-site refinement. [Paper](https://doi.org/10.7155/jgaa.00374) · [Discussion](https://github.com/lean4human/L4H-20261216-162240-84EE-NoUniversalSetsOfMatchingOrderFromFifteen/issues/2#issuecomment-7786111700)
+For a quadruple with nonzero triangle determinants, an even number of positive turns forces one of the three disjoint segment pairings to intersect. With an extreme pivot and three radially ordered sites, the middle ray crosses the chord between the other two sites when their triangle has positive orientation. The Lean module converts the count conditions into the two strict opposite-side tests and constructs segment intersection points. For $(0,0),(2,0),(2,1),(1,2)$, the four turns are $2,4,3,1$. The extreme-pivot crossing is $(8/5,4/5)$. [Crossing lemmas](SevenCrossings.lean) · [Checked opposite-side test](https://github.com/chronoai-kai/L4H-20261216-162240-84EF-UniversalPointSetsForPlanarGraphsThroughEleven/blob/fc7e53d3df87cf052af0b8624924d84b91c70c12/research/order-type-crossing/CrossingSoundness.lean)
+
+Run the crossing module from the topic root with the pinned Lean and Mathlib environment.
+
+```sh
+cd lean/environment
+lake env sh -eu -c '
+  research=../../research/radial-packet
+  export LEAN_PATH="$research:$LEAN_PATH"
+  lean --trust=0 --root=../targets/proposition \
+    -o "$research/Target.olean" ../targets/proposition/Target.lean
+  lean --trust=0 -DwarningAsError=true --root="$research" "$research/SevenCrossings.lean"
+'
+```
+
+The finite seven-site certificate still needs to be linked to these geometric lemmas and to the graph counting argument. The counting strategy comes from Jean Cardinal, Michael Hoffmann and Vincent Kusters. ElonSG described the seven-site refinement and AlyciaBHZ checked its finite Boolean inequality. [Paper](https://doi.org/10.7155/jgaa.00374) · [Geometric argument](https://github.com/lean4human/L4H-20261216-162240-84EE-NoUniversalSetsOfMatchingOrderFromFifteen/issues/2#issuecomment-7786111700) · [Boolean certificate](https://github.com/lean4human/L4H-20261216-162240-84EE-NoUniversalSetsOfMatchingOrderFromFifteen/issues/2#issuecomment-7935862474)
 
 The original Lean proof and explanation are offered under CC BY 4.0.
